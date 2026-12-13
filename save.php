@@ -17,6 +17,11 @@ if (!is_array($reactions)) {
     exit("不正なリアクションです。");
 }
 
+// リアクションがある確認。(リアクションが必須)
+if (empty($reactions)) {
+    exit("リアクションを1つ以上選択してください。");
+}
+
 // CSVファイルのパス
 $file_path = "data/reactions.csv";
 

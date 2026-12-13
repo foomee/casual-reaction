@@ -37,15 +37,48 @@ foreach ($reactions_data as $row) {
     }
 }
 
+// リアクションを格納する配列
+$all_reactions = [];
+
+// リアクションを分解
+foreach ($filtered_reactions as $row) {
+    $reactions = explode(" ", $row[2]);
+
+    foreach ($reactions as $reaction) {
+        $all_reactions[] = $reaction;
+    }
+}
+
+// リアクションの集計
+$result = array_count_values($all_reactions);
+
 // ファイルを閉じる
 fclose($file);
 
 ?>
 
-<?php foreach ($filtered_reactions as $row): ?>
-    <div>
-        <p>リアクション：<?= h($row[2]) ?></p>
-        <p>コメント：<?= h($row[3]) ?></p>
-        <p>投稿日：<?= h($row[4]) ?></p>
-    </div>
-<?php endforeach; ?>
+
+<!-- 投稿が1件もない場合 -->
+<?php if (empty($result)): ?>
+
+    <p>まだリアクションはありません。</p>
+
+<?php else: ?>
+
+    <!-- リアクション集計 -->
+    <?php foreach ($result as $reaction => $count): ?>
+        <div>
+            <p><?= h($reaction) ?> <?= $count ?></p>
+        </div>
+    <?php endforeach; ?>
+
+    <!-- 投稿一覧 -->
+    <?php foreach ($filtered_reactions as $row): ?>
+        <div>
+            <p>リアクション：<?= h($row[2]) ?></p>
+            <p>コメント：<?= h($row[3]) ?></p>
+            <p>投稿日：<?= h($row[4]) ?></p>
+        </div>
+    <?php endforeach; ?>
+
+<?php endif; ?>
