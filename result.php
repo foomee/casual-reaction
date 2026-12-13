@@ -52,6 +52,8 @@ foreach ($filtered_reactions as $row) {
 
 // リアクションの集計
 $result = array_count_values($all_reactions);
+// 配列の値を基準に降順（大きい順）で並べ替える関数
+arsort($result);
 
 // ファイルを閉じる
 fclose($file);
