@@ -29,45 +29,16 @@ $work = $works[$id];
 
         <p>リアクションを選択してください</p>
 
-        <label>
-            <input type="checkbox" name="reactions[]" value="❤️">
-            ❤️
-        </label>
-
-        <label>
-            <input type="checkbox" name="reactions[]" value="😂">
-            😂
-        </label>
-
-        <label>
-            <input type="checkbox" name="reactions[]" value="😭">
-            😭
-        </label>
-
-        <label>
-            <input type="checkbox" name="reactions[]" value="🔥">
-            🔥
-        </label>
-
-        <label>
-            <input type="checkbox" name="reactions[]" value="🌚">
-            🌚
-        </label>
-
-        <label>
-            <input type="checkbox" name="reactions[]" value="🍌">
-            🍌
-        </label>
-
-        <label>
-            <input type="checkbox" name="reactions[]" value="🗿">
-            🗿
-        </label>
-
-        <label>
-            <input type="checkbox" name="reactions[]" value="👽">
-            👽
-        </label>
+        <?php foreach ($allowed_reactions as $reaction): ?>
+            <label>
+                <input
+                    type="checkbox"
+                    name="reactions[]"
+                    value="<?= h($reaction) ?>"
+                >
+                <?= h($reaction) ?>
+            </label>
+        <?php endforeach; ?>
 
         <p>コメント（任意）</p>
 
