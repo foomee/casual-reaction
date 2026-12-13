@@ -1,0 +1,51 @@
+<?php
+require_once "functions.php";
+require_once "works.php";
+
+// URLから作品IDを取得
+$work_id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
+
+// 作品IDの確認
+if ($work_id === false || $work_id === null || !isset($works[$work_id])) {
+    exit("作品が見つかりません。");
+}
+
+// CSVファイルのパス
+$file_path = "data/reactions.csv";
+
+// 投稿データを格納する配列
+$reactions_data = [];
+
+// CSVファイルを読み込みモードで開く
+$file = fopen($file_path, "r");
+
+if ($file === false) {
+    exit("CSVファイルを読み込めませんでした。");
+}
+
+// CSVを1行ずつ読み込む
+while (($row = fgetcsv($file)) !== false) {
+    $reactions_data[] = $row;
+}
+
+// 該当する投稿を別の配列に格納する
+$filtered_reactions = [];
+
+foreach ($reactions_data as $row) {
+    if ($row[1] == $work_id) {
+        $filtered_reactions[] = $row;
+    }
+}
+
+// ファイルを閉じる
+fclose($file);
+
+?>
+
+<?php foreach ($filtered_reactions as $row): ?>
+    <div>
+        <p>リアクション：<?= h($row[2]) ?></p>
+        <p>コメント：<?= h($row[3]) ?></p>
+        <p>投稿日：<?= h($row[4]) ?></p>
+    </div>
+<?php endforeach; ?>
