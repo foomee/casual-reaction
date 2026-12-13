@@ -1,6 +1,7 @@
 <?php
 require_once "functions.php";
 require_once "works.php";
+require_once "reactions.php";
 
 // POSTデータを取得
 $reactions = $_POST["reactions"] ?? [];
@@ -17,10 +18,17 @@ if (!is_array($reactions)) {
     exit("不正なリアクションです。");
 }
 
-// リアクションがある確認。(リアクションが必須)
+// リアクションがあるか確認。(リアクションが必須)
 if (empty($reactions)) {
     exit("リアクションを1つ以上選択してください。");
 }
+
+// 送信されたリアクションが許可リストに含まれているか検証
+foreach ($reactions as $reaction) {
+    if (!in_array($reaction, $allowed_reactions, true)) {
+        exit("許可されていないリアクションです。");
+    }
+} 
 
 // CSVファイルのパス
 $file_path = "data/reactions.csv";

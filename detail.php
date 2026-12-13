@@ -1,6 +1,7 @@
 <?php
 require_once "functions.php";
 require_once "works.php";
+require_once "reactions.php";
 
 // URLから作品IDを取得
 $id = $_GET["id"] ?? null;
