@@ -18,44 +18,68 @@ $work = $works[$id];
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($work) ?> | Reaction</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1><?= h($work) ?></h1>
 
-    <h2>リアクションを送る</h2>
+    <main class="container work-detail">
 
-    <form action="save.php" method="post">
+        <!-- 作品タイトル -->
+        <h1 class="work-title"><?= h($work) ?></h1>
 
-        <p>リアクションを選択してください</p>
+        <!-- 動画プレーヤー -->
+        <section class="video-section">
+            <div class="video-player">
+                <!-- 後から動画プレーヤーを実装 -->
+            </div>
+        </section>
 
-        <?php foreach ($allowed_reactions as $reaction): ?>
-            <label>
-                <input
-                    type="checkbox"
-                    name="reactions[]"
-                    value="<?= h($reaction) ?>"
-                >
-                <?= h($reaction) ?>
-            </label>
-        <?php endforeach; ?>
+        <!-- リアクション投稿フォーム -->
+        <section class="reaction-form">
+            <h2>リアクションを送る</h2>
 
-        <p>コメント（任意）</p>
+            <form action="save.php" method="post">
 
-        <textarea name="comment" rows="4" cols="40"></textarea>
+                <p>リアクションを選択してください</p>
 
-        <input type="hidden" name="work_id" value="<?= h($id) ?>">
+                <?php foreach ($allowed_reactions as $reaction): ?>
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="reactions[]"
+                            value="<?= h($reaction) ?>"
+                        >
+                        <?= h($reaction) ?>
+                    </label>
+                <?php endforeach; ?>
 
-        <p>
-            <button type="submit">送信</button>
-        </p>
+                <p>コメント（任意）</p>
 
-    </form>
+                <textarea name="comment" rows="4" cols="40"></textarea>
 
-    <a href="index.php">作品一覧に戻る</a>
+                <input type="hidden" name="work_id" value="<?= h($id) ?>">
 
-    <h2>リアクション</h2>
+                <p>
+                    <button type="submit">送信</button>
+                </p>
 
-    <?php require "result.php"; ?>
+            </form>
+        </section>
+
+        <a href="index.php">作品一覧に戻る</a>
+
+        <!-- リアクション表示 -->
+        <section class="reaction-area">
+            <h2>リアクション</h2>
+
+            <?php require "result.php"; ?>
+        </section>
+
+        <a href="index.php">作品一覧に戻る</a>
+
+    </main>
+
 </body>
 </html>

@@ -69,19 +69,36 @@ fclose($file);
 <?php else: ?>
 
     <!-- リアクション集計 -->
-    <?php foreach ($result as $reaction => $count): ?>
-        <div>
-            <p><?= h($reaction) ?> <?= $count ?></p>
-        </div>
-    <?php endforeach; ?>
+    <div class="reaction-summary">
+
+        <?php foreach ($result as $reaction => $count): ?>
+            <div class="reaction-count">
+                <span><?= h($reaction) ?></span>
+                <span><?= $count ?></span>
+            </div>
+        <?php endforeach; ?>
+
+    </div>
 
     <!-- 投稿一覧 -->
-    <?php foreach ($filtered_reactions as $row): ?>
-        <div>
-            <p>リアクション：<?= h($row[2]) ?></p>
-            <p>コメント：<?= h($row[3]) ?></p>
-            <p>投稿日：<?= h($row[4]) ?></p>
-        </div>
-    <?php endforeach; ?>
+    <div class="reaction-list">
+
+        <?php foreach ($filtered_reactions as $row): ?>
+            <div class="reaction-card">
+                <p class="reaction-card-emojis">
+                    <?= h($row[2]) ?>
+                </p>
+
+                <p class="reaction-card-comment">
+                    <?= h($row[3]) ?>
+                </p>
+
+                <p class="reaction-card-date">
+                    <?= h($row[4]) ?>
+                </p>
+            </div>
+        <?php endforeach; ?>
+
+    </div>
 
 <?php endif; ?>
