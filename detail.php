@@ -53,5 +53,9 @@ $work = $works[$id];
     </form>
 
     <a href="index.php">作品一覧に戻る</a>
+
+    <h2>リアクション</h2>
+
+    <?php require "result.php"; ?>
 </body>
 </html>

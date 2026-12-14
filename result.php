@@ -4,7 +4,7 @@ require_once "works.php";
 require_once "reactions.php";
 
 // URLから作品IDを取得
-$work_id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
+$work_id = $id;
 
 // 作品IDの確認
 if ($work_id === false || $work_id === null || !isset($works[$work_id])) {
