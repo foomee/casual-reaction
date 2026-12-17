@@ -71,3 +71,7 @@ if (fputcsv($file, $data) === false) {
 
 // ファイルを閉じる
 fclose($file);
+
+// 作品ページにリダイレクト
+header("Location: detail.php?id=" . $work_id);
+exit;
